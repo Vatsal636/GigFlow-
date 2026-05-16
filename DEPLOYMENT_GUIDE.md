@@ -1,62 +1,54 @@
-# 🚀 GigFlow Deployment Guide
+# 🚀 GigFlow Deployment Guide (Vercel Edition)
 
-This guide will walk you through deploying the GigFlow MERN stack using **Vercel** for the frontend and **Render** for the backend.
-
----
-
-## 1. Backend: Render (Node.js)
-
-### Setup Steps:
-1.  Go to [Render.com](https://render.com/) and log in.
-2.  Click **New +** and select **Web Service**.
-3.  Connect your GitHub repository: `https://github.com/Vatsal636/GigFlow-`.
-4.  Configure the service:
-    *   **Name**: `gigflow-backend`
-    *   **Region**: Select the one closest to you (e.g., Singapore or US East).
-    *   **Branch**: `main`
-    *   **Root Directory**: `server` (⚠️ This is important!)
-    *   **Runtime**: `Node`
-    *   **Build Command**: `npm install && npm run build`
-    *   **Start Command**: `npm start`
-5.  Click **Advanced** to add **Environment Variables**:
-    *   `MONGODB_URI`: Your MongoDB Atlas Connection String.
-    *   `JWT_SECRET`: A long random string (e.g., `yoursecret123`).
-    *   `CLIENT_URL`: `*` (You can update this to your Vercel URL later for security).
-    *   `NODE_ENV`: `production`
-6.  Click **Create Web Service**.
+This guide will walk you through deploying the GigFlow MERN stack using **Vercel** for both the frontend and the backend.
 
 ---
 
-## 2. Frontend: Vercel (React)
+## 1. Backend: Vercel (Express Serverless)
 
 ### Setup Steps:
 1.  Go to [Vercel.com](https://vercel.com/) and log in.
 2.  Click **Add New...** and select **Project**.
 3.  Import your GitHub repository: `https://github.com/Vatsal636/GigFlow-`.
 4.  Configure the project:
-    *   **Project Name**: `gigflow-crm`
-    *   **Framework Preset**: `Vite` (It should auto-detect this).
-    *   **Root Directory**: `client` (⚠️ Click "Edit" and select the `client` folder).
-5.  Open the **Environment Variables** section:
-    *   **Key**: `VITE_API_BASE_URL`
-    *   **Value**: `https://your-backend-url.onrender.com/api` (Copy this from your Render dashboard).
+    *   **Project Name**: `gigflow-backend`
+    *   **Framework Preset**: `Other` (⚠️ Set this to Other)
+    *   **Root Directory**: `server` (⚠️ Click "Edit" and select the `server` folder).
+5.  Open the **Environment Variables** section and add:
+    *   `MONGODB_URI`: Your MongoDB Atlas Connection String.
+    *   `JWT_SECRET`: A long random string.
+    *   `CLIENT_URL`: `https://gigflow-crm.vercel.app` (Your frontend URL).
+    *   `NODE_ENV`: `production`
 6.  Click **Deploy**.
+7.  Once deployed, copy your backend URL (e.g., `https://gigflow-backend.vercel.app`).
+
+---
+
+## 2. Frontend: Vercel (React)
+
+### Setup Steps:
+1.  Go to [Vercel.com](https://vercel.com/) and click **Add New...** > **Project**.
+2.  Import the same GitHub repository.
+3.  Configure the project:
+    *   **Project Name**: `gigflow-crm`
+    *   **Framework Preset**: `Vite`
+    *   **Root Directory**: `client` (⚠️ Click "Edit" and select the `client` folder).
+4.  Open the **Environment Variables** section:
+    *   **Key**: `VITE_API_BASE_URL`
+    *   **Value**: `https://gigflow-backend.vercel.app/api` (The URL from Step 1 + `/api`).
+5.  Click **Deploy**.
 
 ---
 
 ## 🛠️ Post-Deployment Check
-1.  Once Vercel gives you a URL (e.g., `https://gigflow-crm.vercel.app`), go back to your **Render Dashboard**.
-2.  Update the `CLIENT_URL` environment variable from `*` to your actual Vercel URL.
-3.  Restart the Render service.
+1.  In your **Backend** project on Vercel, make sure the `CLIENT_URL` environment variable matches your actual **Frontend** URL for CORS security.
+2.  If the backend URL changes, update the `VITE_API_BASE_URL` in the **Frontend** project and redeploy.
 
 ---
 
 ## 🏗️ Local Testing (Pre-push)
-If you haven't already, run the build locally to ensure everything compiles:
+Run the build locally to ensure everything is perfect:
 ```bash
-# In server directory
-npm run build
-
-# In client directory
-npm run build
+cd server && npm run build
+cd ../client && npm run build
 ```

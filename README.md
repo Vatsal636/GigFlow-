@@ -1,4 +1,3 @@
-# GigFlow – Smart Leads Dashboard
 # GigFlow – Smart CRM Leads Dashboard
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
